@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  mozzart-fe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mozzart-fe
+    ports:
+      - "8888:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
