@@ -25,8 +25,11 @@ export interface MatchDiff {
 }
 
 export interface FilterState {
-  sport: string | null;
-  league: string | null;
-  status: string | null;
+  selectedLeagues: string[];
+  selectedSports: string[];
+  selectedStatuses: string[];
   searchQuery: string;
+  showFavoritesOnly: boolean;
 }
+
+export type SortOption = "time-asc" | "time-desc" | "league" | "score";

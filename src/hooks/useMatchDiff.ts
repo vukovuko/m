@@ -39,7 +39,7 @@ export function useMatchDiff(currentMatches: Match[] | undefined) {
 
       const timeout = setTimeout(() => {
         setDisplayMatches(currentMatches);
-      }, 2500);
+      }, 1000);
 
       return () => clearTimeout(timeout);
     } else {

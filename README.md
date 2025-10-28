@@ -1,75 +1,67 @@
-# React + TypeScript + Vite
+# Live Sports Match Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Real-time sports match tracking application with dynamic updates every 5 seconds.
 
-Currently, two official plugins are available:
+## 🚀 Quick Start
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
+```bash
+npm run dev
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Build for Production
+```bash
+npm run build
+npm run preview
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🔧 Configuration
+
+**API Endpoint:** `http://172.235.235.11/api/matches`
+**Required Header:** `username` (must be an email address)
+
+Configuration can be modified in [src/config.ts](src/config.ts)
+
+## 📚 Tech Stack & Rationale
+
+- **React 18** - Modern UI framework with concurrent features
+- **TypeScript** - Type safety and better developer experience
+- **TanStack Query** - Automatic polling, intelligent caching, and retry logic
+- **TanStack Router** - Type-safe file-based routing with code splitting
+- **TanStack Virtual** - Performance optimization for large lists (50+ matches)
+- **Tailwind CSS v4** - Modern utility-first CSS with CSS variables
+- **date-fns** - Lightweight date formatting (smaller than moment.js)
+
+## ✨ Features
+
+### Core Features
+- ✅ Real-time polling (5-second intervals)
+- ✅ New match detection with green pulse animation (1 second)
+- ✅ Removed match detection with red fade + smooth collapse animation (1 second)
+- ✅ Responsive design with Mozzart dark theme
+
+### Advanced Features
+- ✅ Multi-select filters (league, sport, status)
+- ✅ Real-time search by team name
+- ✅ Multiple sorting options (time, league, score)
+- ✅ Favorites system with localStorage persistence
+- ✅ Virtual scrolling for large datasets (automatically activates at 50+ matches)
+- ✅ Serbian localization (UŽIVO, NAJAVA, ZAVRŠENO)
+- ✅ Mobile-responsive sidebar with modal overlay
+
+## 🏗️ Project Structure
+
+```
+src/
+├── api/              # API client with fetch logic
+├── components/       # React components (MatchCard, MatchList, Filters, etc.)
+├── hooks/            # Custom React hooks (useMatches, useFilters, useFavorites)
+├── routes/           # TanStack Router file-based routes
+├── types/            # TypeScript type definitions
+└── utils/            # Helper functions (match diff calculation)
 ```

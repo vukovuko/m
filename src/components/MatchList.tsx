@@ -5,9 +5,17 @@ interface MatchListProps {
   matches: Match[];
   diff: MatchDiff;
   isLoading?: boolean;
+  isFavorite?: (matchId: string) => boolean;
+  onToggleFavorite?: (matchId: string) => void;
 }
 
-export function MatchList({ matches, diff, isLoading }: MatchListProps) {
+export function MatchList({
+  matches,
+  diff,
+  isLoading,
+  isFavorite,
+  onToggleFavorite,
+}: MatchListProps) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -42,6 +50,10 @@ export function MatchList({ matches, diff, isLoading }: MatchListProps) {
             match={match}
             isNew={isNew}
             isRemoving={isRemoving}
+            isFavorite={isFavorite?.(match.id)}
+            onToggleFavorite={
+              onToggleFavorite ? () => onToggleFavorite(match.id) : undefined
+            }
           />
         );
       })}
